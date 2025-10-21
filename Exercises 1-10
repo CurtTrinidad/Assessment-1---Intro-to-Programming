@@ -1,0 +1,224 @@
+#Intro To Programming Assessment 1 Exercises 1-10
+
+#Exercise 1 - Coding is Cool
+#The data type used is String and using the print command to print the three words together
+word1 = 'Coding'
+word2 = 'is'
+word3 = 'Cool'
+
+print(word1 + " " + word2 + " " + word3)
+
+#Exercise 2 - Simple Sums
+# This Python code takes two integer inputs from the user, adds them together, and prints the sum
+a=8
+b=10
+sum=a+b
+print(sum)
+
+#Exercise 3 - Biography
+#Asks the user for their full name
+n=(input("Type in your full name: "))
+#Asks the user for their hometown
+h=(input("Type in your hometown: "))
+
+#Using the while loop keeps it going until the user has put a valid number
+while True:
+    #Asks the user to type in his age
+    a=(input("Enter how old you are (Please enter a valid number!): "))
+    #Checks if the input value is valid and checks if it is true
+    if a.isdigit():
+        #Converts the input of the user's age into a numerical value
+        a=int(a)
+        #Ends the loop
+        break
+    #If the statement above is false
+    else:
+        #this will print when it is false and displays the message
+        print('The input you have typed is invalid. Please enter a valid numerical value.')
+        #This will continue the loop until the valid numerical value is typed in
+        continue
+
+#A dictionary where the information is stored
+ui={'Name': n,
+    'Hometown': h,
+    'Age': a}
+
+#This will print the values entered on different lines using a single print statement
+print('Name:', ui['Name'], '\nHometown:', ui['Hometown'], '\nAge:', ui['Age'])
+
+#Exercise 4 - Primitive Quiz
+a=str(input('Provide the Capital of France: '))
+if a.lower()=='paris':
+    print('The answer you have provided is correct!')
+else:
+    print('The answer you have provided is incorrect! The correct answer is Paris!')
+b=str(input('Provide the Capital of Germany: '))
+if b.lower()=='berlin':
+    print('The answer you have provided is correct!')   
+else:
+    print('The answer you have provided is incorrect! The correct answer is Berlin!')
+c=str(input('Provide the Capital of Italy: '))
+if c.lower()=='rome':
+    print('The answer you have provided is correct!')
+else:
+    print('The answer you have provided is incorrect! The correct answer is Rome!')
+d=str(input('Provide the Capital of Spain: '))
+if d.lower()=='madrid':
+    print('The answer you have provided is correct!')
+else:
+    print('The answer you have provided is incorrect! The correct answer is Madrid!')
+e=str(input('Provide the Capital of United Kingdom: '))
+if e.lower()=='london':
+    print('The answer you have provided is correct!')
+else:
+    print('The answer you have provided is incorrect! The correct answer is London!')
+f=str(input('Provide the Capital of Portugal: '))
+if f.lower()=='lisbon':
+    print('The answer you have provided is correct!')
+else:
+    print('The answer you have provided is incorrect! The correct answer is Lisbon!')
+g=str(input('Provide the Capital of Netherlands: '))
+if g.lower()=='amsterdam':
+    print('The answer you have provided is correct!')
+else:
+    print('The answer you have provided is incorrect! The correct answer is Amsterdam!')
+h=str(input('Provide the Capital of Belgium: '))
+if h.lower()=='brussels':
+    print('The answer you have provided is correct!')
+else:
+    print('The answer you have provided is incorrect! The correct answer is Brussels!')
+i=str(input('Provide the Capital of Sweden: '))
+if i.lower()=='stockholm':
+    print('The answer you have provided is correct!')
+else:
+    print('The answer you have provided is incorrect! The correct answer is Stockholm!')
+j=str(input('Provide the Capital of Norway: '))
+if j.lower()=='oslo':
+    print('The answer you have provided is correct!')
+else:
+    print('The answer you have provided is incorrect! The correct answer is Oslo!')
+
+#Exercise 5 - Days of the Month
+# A dictionary containing the months and the number of days in each month
+months = {
+    1: 31, 2: 28, 3: 31, 4: 30, 5: 31, 6: 30,
+    7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31}
+
+try:
+    m = int(input("Enter the month, to get the number of days (1-12): ")) ## Ask the user to enter a month to get the number of days (Jan-Dec)
+    if m == 2: #Check if the input is equivalent to 2 (for February)
+        leap = input("Is it a leap year? (Yes or No): ").strip().lower() #Ask if it's a leap year and convert input to lowercase
+        days = 29 if leap.startswith("y") else 28 #Set days to 29 if leap year starts with 'y', else 28
+    else:
+        days = months.get(m) #Get the number of days from the months dictionary
+    
+    print(f"Month {m} has {days} days.") if days else print("Invalid input!") #Print the result if days is valid, else print invalid input
+except:
+    print("Please enter a valid string data type.") #Handle exceptions and prompt for valid string input
+
+#Exercise 6 - Brute Force Attack
+cpw = 12345 #The correct password
+maxi = 5 #The maximum attempts
+att = 0 #To track the number of attempts that starts at 0
+while att < maxi: #A while loop that repeats as long as the attempts are less than the maximum. 
+    try: #A try block to handle if there is a letter or wrong number entered in the input. Prevents the program from crashing.
+        pw = int(input("Please Enter Your Password: ")) #Asks the user for input and converts it into an integer. It will crash if the input is not an integer. 
+        if pw == cpw: #Checks if the input is the same as the variable for the correct password (cpw). The "==" is for equality comparison.
+            print('You have entered the correct password!') #If the input is the same as cpw it will print this.
+            break #This will make the program end, and will not loop anymore.
+        else: #If the input is not correct then it will loop again.
+            print('You have entered the incorrect password! Please try again!') #This will display if the input does not match the variable (cpw). And will inform the user that the input is incorrect.
+            att += 1 #This will reduce the number of attempts remaining.
+    except ValueError: #This will handle if the user inputs a string data type instead of an integer.
+        print('Invalid input! Please enter a number.') #Displays a message telling the user to put in a integer data type.
+        att += 1 #This will still count as a incorrect input and will reduce the attempts remaining.
+else: #This will only run if the number of attempts is maxed out.
+    print('Maximum attempts exceeded. Access denied. Ok Ra?') #This will tell the user that he has no more attempts and will deny access.
+
+#Exercise 7 - Some Counting
+#Using the range(Start, Stop, Step) function it can generate a sequence
+print('Loop 1: Counting up from 0 to 50 by 1') #This will count up from 0 to 50, it will start at 0 then to 50 and it will not count 51, the 1 indicates the number of addition.
+for i in range(0, 51, 1):
+    print(i)
+    
+print('Loop 2: Counting down from 50 to 0 by 1') #This will count down from 50 to 0, it will not count -1 because it stops before it. -1 is for the amount of subtraction.
+for i in range(50, -1, -1):
+    print(i)
+    
+print('Loop 3: Counting up from 30 to 50 by 1') #This will count up from 30 to 50, doesn't go up to 51 because it stops before it. 1 is for the amount to be added.
+for i in range(30, 51, 1):
+    print(i)
+    
+print('Loop 4: Counting down from 50 to 10 by 2') #This will count down from 50 to 10, will stop at 10 as it doesn't go past that. decreases by 2 because of step: -2
+for i in range(50, 9, -2):
+    print(i)
+    
+print('Loop 5: Counting up from 100 to 200 by 5') #This will count from 100 to 200 by 5s because of the step:5 and will stop at 200 because it will stop exactly before the amount put in the stop bar.
+for i in range(100, 205, 5):
+    print(i)
+
+#Exercise 8 - Simple Search
+# A list containing names
+names = ["Jake", "Zac", "Ian", "Ron", "Sam", "Dave"]
+
+# A function that has two parameters
+def search_name(name_list, search_term):
+    # Checks if the name is in the function (search_name)
+    if search_term in name_list:
+        # If the name is found this will print
+        return f"{search_term} is found in the list."
+    else:
+        # If the name is not found this will print
+        return f"{search_term} is not found in the list."
+# Main part of the program that will start when the code is running
+if __name__ == "__main__":
+    # Will ask the user for input of which name he is trying to find
+    user_input = input("Enter the name you want to search for: ")
+    
+    # This is where the input and function will be stored
+    result = search_name(names, user_input)
+    
+    # This will print the result
+    print(result)
+
+#Exercise 9 - Hello
+# Function named hello, when called it will print a greeting to the console
+def hello():
+    # Will print Hello
+    print('Hello')# Fill in this blank to print "Hello" to the console
+# Entry point for the programs start up
+def main():
+    # This makes the greeting printed to the console
+    hello()  # Fill in this blank to call the hello() function
+# This conditional statement checks if the code is being run directly
+if __name__ == "__main__":
+    # This will run the main function which will call the hello
+    main()
+
+#Exercise 10 - Is it Even?
+# This function checks if the given number is even or odd
+def check_even_odd(num):
+    # If the remainder when num is divided by 2 is 0 then num is even
+    if num % 2 == 0:
+        # Will print that the number typed in is even
+        return f"{num} is even."
+    else:
+        # If it is not even then it will automatically print that it is odd
+        return f"{num} is odd."
+
+# Main function that is the entry point for the program
+def main():
+    try:
+        # Asks the user to type in a number
+        n = int(input("Enter a number: "))
+        # Will call the function above with the input of the user and will print the result
+        print(check_even_odd(n))
+    # If the user puts in a different data type the ValueError will run
+    except ValueError:
+        # Will print a message to the user to enter a number
+        print("Please enter a valid number!")
+
+# A conditional statement that checks if the program is being run directly
+if __name__ == "__main__":
+    # Will trigger the start of the main function, and it handles the input from the user and will check if its even or odd
+    main()
